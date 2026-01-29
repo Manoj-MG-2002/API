@@ -1,0 +1,450 @@
+using API.Requests;
+using API.Responses;
+using API.Utilities;
+using Microsoft.Testing.Platform.Extensions.Messages;
+using Newtonsoft.Json;
+using NUnit.Framework;
+using NUnit.Framework.Interfaces;
+using Reqnroll;
+using Reqnroll.Formatters.PayloadProcessing.Cucumber;
+using System;
+using System.Net;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Threading.Tasks;
+using System.Xml.Linq;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace API.StepDefinitions
+{
+    [Binding]
+    public class ObjectAPIStepDefinitions(ScenarioContext scenarioContext)
+    {
+        public string getEndPoint;
+        public string postEndpoint;
+        public string putEndpoint;
+        public string deleteEndpoint;
+
+        public HttpResponseMessage response;
+        public HttpResponseMessage postResponse;
+        public HttpResponseMessage putResponse;
+        public HttpResponseMessage deleteResponse;
+
+        public string json;
+        //private string objectId;
+
+        HttpClient client = new HttpClient();
+
+        [Given("the GET API endpoint is configured")]
+        public void GivenTheGETAPIEndpointIsConfigured()
+        {
+            getEndPoint = AppSettings.config.GetObjectsApi;
+        }
+
+
+        [When("I send a GET request")]
+        public async Task WhenISendAGETRequest()
+        {
+            response = await client.GetAsync(getEndPoint);
+        }
+
+        [Then("the response status code should be {int}")]
+        public void ThenTheResponseStatusCodeShouldBe(int p0)
+        {
+            Assert.That((int)response.StatusCode, Is.EqualTo(p0));
+
+        }
+
+        [Then("the response should contain {string}")]
+        public async Task ThenTheResponseShouldContain(string productName)
+        {
+            var responseBody = await response.Content.ReadAsStringAsync();
+            //var objects = JsonSerializer.Deserialize<List<ObjectResponse>>(responseBody);
+            var objects = JsonConvert.DeserializeObject<List<ObjectResponse>>(responseBody);
+
+            var nameExists = objects.Any(obj => obj.name == productName);
+            Assert.That(nameExists, Is.True,$"Expected product '{productName}' was not found in the response");
+
+
+
+        }
+
+        [Then("the user get the List of Names")]
+        public async Task ThenTheUserGetTheListOfNames()
+        {
+            var responseBody = await response.Content.ReadAsStringAsync();
+
+            //var objects = JsonSerializer.Deserialize<List<ObjectResponse>>(responseBody);
+            var objects = JsonConvert.DeserializeObject<List<ObjectResponse>>(responseBody);
+
+            foreach (var obj in objects)
+            {
+                TestContext.WriteLine("The Names are:"+obj.name);
+
+            }
+
+
+        }
+
+        // For Post API
+
+        [Given("the POST API endpoint is configured")]
+        public void GivenThePOSTAPIEndpointIsConfigured()
+        {
+            postEndpoint = AppSettings.config.PostObjectsApi;
+
+        }
+
+
+
+        [Given("the request body is ready")]
+        public void GivenTheRequestBodyIsReady()
+        {
+            var requestBody = new ObjectRequestBody
+            {
+                name = "OnePlus",
+                Data = new Requests.ObjectData(
+                    2020,
+                    15000,
+                    "Intel Core i10",
+                    "2 TB"
+                    )
+
+
+            };
+            //json = JsonSerializer.Serialize(requestBody);
+            json = JsonConvert.SerializeObject(requestBody);
+
+        }
+
+
+
+        [When("I send a POST request")]
+        public async Task WhenISendAPOSTRequest()
+        {
+
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            postResponse = await client.PostAsync(postEndpoint, content);
+            var responseBody = await postResponse.Content.ReadAsStringAsync();
+            //var objects = JsonSerializer.Deserialize<ObjectRequestBody>(responseBody);
+            var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(responseBody);
+            TestContext.WriteLine("Name: " + objects.name);
+            TestContext.WriteLine("Year: " + objects.Data.year);
+            TestContext.WriteLine("Price: " + objects.Data.price);
+            TestContext.WriteLine("CPU: " + objects.Data.cpuModel);
+            TestContext.WriteLine("Disk: " + objects.Data.hardDiskSize);
+        }
+
+
+        [Then("the post response status code should be {int}")]
+        public void ThenThePostResponseStatusCodeShouldBe(int postStatus)
+        {
+            Assert.That((int)postResponse.StatusCode, Is.EqualTo(postStatus));
+        }
+
+
+        [Then("the response should contain name {string}")]
+        public async Task ThenTheResponseShouldContainName(string onePlus)
+        {
+            var responseBody = await postResponse.Content.ReadAsStringAsync();
+            //var objects = JsonSerializer.Deserialize<ObjectRequestBody>(responseBody);
+            var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(responseBody);
+            Assert.That(objects.name, Is.EqualTo(onePlus));
+        }
+
+
+        //PUT API
+
+        [Given("the PUT API endpoint is configured")]
+        public void GivenThePUTAPIEndpointIsConfigured()
+        {
+            putEndpoint = AppSettings.config.PutObjectsApi;
+
+        }
+
+
+        [Given("the put request body is ready")]
+        public void GivenThePutRequestBodyIsReady()
+        {
+            ObjectRequestBody putRequestBody = new ObjectRequestBody
+            {
+                name = "OnePlus 5G",
+                Data = new Requests.ObjectData
+                (
+                    2020,
+                    15000,
+                    "Intel Core i11",
+                    "5 TB"
+
+                )
+
+
+            };
+            //json = JsonSerializer.Serialize(putRequestBody);
+            json = JsonConvert.SerializeObject(putRequestBody);
+
+        }
+
+
+        [When("I send a PUT request")]
+        public async Task WhenISendAPUTRequest()
+        {
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            putResponse = await client.PutAsync(putEndpoint, content);
+            var responseBody = await putResponse.Content.ReadAsStringAsync();
+            //var objects = JsonSerializer.Deserialize<ObjectRequestBody>(responseBody);
+            var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(responseBody);
+            TestContext.WriteLine("Name: " + objects.name);
+            TestContext.WriteLine("Year: " + objects.Data.year);
+            TestContext.WriteLine("Price: " + objects.Data.price);
+            TestContext.WriteLine("CPU: " + objects.Data.cpuModel);
+            TestContext.WriteLine("Disk: " + objects.Data.hardDiskSize);
+
+
+            Assert.That(putResponse, Is.Not.Null, "PUT response is NULL");
+        }
+
+        [Then("the put response status code should be {int}")]
+        public void ThenThePutResponseStatusCodeShouldBe(int putStatus)
+        {
+            Assert.That((int)putResponse.StatusCode, Is.EqualTo(putStatus));
+
+        }
+
+
+        [Then("the putresponse should contain name {string}")]
+        public async Task ThenThePutresponseShouldContainName(string onePlus5G)
+        {
+            var responseBody = await putResponse.Content.ReadAsStringAsync();
+            var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(responseBody);
+            Assert.That(objects.name, Is.EqualTo(onePlus5G));
+
+          
+        }
+
+
+        // Delete API method
+
+        [Given("the DELETE API endpoint is configured")]
+        public void GivenTheDELETEAPIEndpointIsConfigured()
+        {
+            deleteEndpoint = AppSettings.config.DeleteObjectsApi;
+
+        }
+
+
+
+        [When("I send a Delete request")]
+        public async Task WhenISendADeleteRequest()
+        {
+            deleteResponse = await client.DeleteAsync(deleteEndpoint);
+            TestContext.WriteLine("Successfully deleted");
+
+        }
+
+        [Then("the delete response status code should be {int}")]
+        public void ThenTheDeleteResponseStatusCodeShouldBe(int deleteStatus)
+        {
+            Assert.That((int)deleteResponse.StatusCode, Is.EqualTo(deleteStatus));
+
+        }
+
+        //API Chaining
+
+
+        [Given("the POST API endpoint for APIChaining is configured")]
+        public void GivenThePOSTAPIEndpointForAPIChainingIsConfigured()
+        {
+            postEndpoint = AppSettings.config.PostObjectsApi;
+
+        }
+
+
+        [Given("the request body for APIChaining is ready")]
+        public void GivenTheRequestBodyForAPIChainingIsReady()
+        {
+            var requestBody = new ObjectRequestBody
+            {
+                name = "MotoRola",
+                Data = new Requests.ObjectData
+                (
+                    2026,
+                    20000,
+                    "Intel Core i10",
+                    "5 TB"
+
+                )
+
+
+            };
+            json = JsonConvert.SerializeObject(requestBody);
+        }
+
+   
+
+
+
+
+        [When("I send a POST request for API Chaining")]
+        public async Task WhenISendAPOSTRequestForAPIChaining()
+        {
+
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            postResponse = await client.PostAsync(postEndpoint, content);
+
+
+            var responseBody = await postResponse.Content.ReadAsStringAsync();
+            var objects = JsonConvert.DeserializeObject<ObjectResponse>(responseBody);
+            TestContext.WriteLine("Name: " + objects.name);
+            TestContext.WriteLine("Year: " + objects.Data.year);
+            TestContext.WriteLine("Price: " + objects.Data.price);
+            TestContext.WriteLine("CPU: " + objects.Data.cpuModel);
+            TestContext.WriteLine("Disk: " + objects.Data.hardDiskSize);
+        }
+
+
+        [Then("the post response status code for API chaining should be {int}")]
+        public void ThenThePostResponseStatusCodeForAPIChainingShouldBe(int postStatus)
+        {
+            Assert.That((int)postResponse.StatusCode, Is.EqualTo(postStatus));
+        }
+
+        [Then("I store the created object id")]
+        public async Task ThenIStoreTheCreatedObjectId()
+        {
+            var responseBody = await postResponse.Content.ReadAsStringAsync();
+            var objects = JsonConvert.DeserializeObject<ObjectResponse>(responseBody);
+            scenarioContext["ObjectID"] = objects.id;
+            //objectId = objects.id;
+            TestContext.WriteLine("The stored object id is "+objects.id);
+
+        }
+
+
+        [When("I send a GET request for APIChaining using stored id")]
+        public async Task WhenISendAGETRequestUsingStoredId()
+        {
+            string objectID = scenarioContext["ObjectID"].ToString();
+            string getUrl = $"{postEndpoint}/{objectID}";
+            response = await client.GetAsync(getUrl);
+            var responseBody = await response.Content.ReadAsStringAsync();
+            var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(responseBody);
+
+            TestContext.WriteLine("After Getting the objects using Id");
+
+            TestContext.WriteLine("Name: " + objects.name);
+            TestContext.WriteLine("Year: " + objects.Data.year);
+            TestContext.WriteLine("Price: " + objects.Data.price);
+            TestContext.WriteLine("CPU: " + objects.Data.cpuModel);
+            TestContext.WriteLine("Disk: " + objects.Data.hardDiskSize);
+
+
+
+        }
+
+        [Then("the response status  code for APIChaining should be {int}")]
+        public void ThenTheResponseStatusCodeForAPIChainingShouldBe(int getStatus)
+        {
+            Assert.That((int)response.StatusCode, Is.EqualTo(getStatus));
+
+        }
+
+        [When("I send a PUT request using stored id")]
+        public async Task WhenISendAPUTRequestUsingStoredId()
+        {
+            var updateBody = new ObjectRequestBody
+            {
+
+                name = "MotoRola",
+                Data = new Requests.ObjectData
+                (
+                    2026,
+                    25000,
+                    "Intel Core i10",
+                    "2 TB"
+
+                )
+
+            };
+
+            json = JsonConvert.SerializeObject(updateBody);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            string putURL = $"{postEndpoint}/{scenarioContext["ObjectID"]}";
+            putResponse = await client.PutAsync(putURL,content);
+            var responseBody = await putResponse.Content.ReadAsStringAsync();
+            var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(responseBody);
+
+            TestContext.WriteLine("After Updating the objects using Id");
+
+            TestContext.WriteLine("Name: " + objects.name);
+            TestContext.WriteLine("Year: " + objects.Data.year);
+            TestContext.WriteLine("Price: " + objects.Data.price);
+            TestContext.WriteLine("CPU: " + objects.Data.cpuModel);
+            TestContext.WriteLine("Disk: " + objects.Data.hardDiskSize);
+
+
+        }
+
+        [Then("the put response status code for APIChaining should be {int}")]
+        public void ThenThePutResponseStatusCodeForAPIChainingShouldBe(int putStatus)
+        {
+            Assert.That((int)putResponse.StatusCode, Is.EqualTo(putStatus));
+        }
+
+
+        [When("I send a DELETE request using stored id")]
+        public async Task WhenISendADELETERequestUsingStoredId()
+        {
+            var deleteURL = $"{postEndpoint}/{scenarioContext["ObjectID"]}";
+            deleteResponse = await client.DeleteAsync(deleteURL);
+            TestContext.WriteLine("Successfully deleted using Object ID");
+        }
+
+        [Then("the delete response status code for APIChaining should be {int}")]
+        public void ThenTheDeleteResponseStatusCodeForAPIChainingShouldBe(int deleteStatus)
+        {
+            Assert.That((int)deleteResponse.StatusCode, Is.EqualTo(deleteStatus));
+
+        }
+
+        //Authentication GET API
+
+        [Given("the authenticated GET API endpoint")]
+        public void GivenTheAuthenticatedGETAPIEndpoint()
+        {
+            getEndPoint = AppSettings.config.AuthGetApi;
+        }
+
+        [Given("the API key is set")]
+        public void GivenTheAPIKeyIsSet()
+        {
+            string apiKey = AppSettings.config.ProjectApiKey;
+            client.DefaultRequestHeaders.Add("x-api-key",apiKey);
+        }
+
+        [When("I send the GET request")]
+        public async Task WhenISendTheGETRequest()
+        {
+            response = await client.GetAsync(getEndPoint);
+
+            var responseBody = await response.Content.ReadAsStringAsync();
+            var objects = JsonConvert.DeserializeObject<AuthDemo>(responseBody);
+
+            foreach(var users in objects.Data)
+            {
+                TestContext.WriteLine(users.first_name);
+            }
+        }
+
+        [Then("the response status code for get data should be {int}")]
+        public void ThenTheResponseStatusCodeForGetDataShouldBe(int getStatus)
+        {
+            Assert.That((int)response.StatusCode, Is.EqualTo(getStatus));
+
+        }
+
+
+    }
+}

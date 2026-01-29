@@ -1,0 +1,14 @@
+﻿
+    {
+              "GetObjectsApi": "https://api.restful-api.dev/objects",
+              "PostObjectsApi": "https://api.restful-api.dev/objects",
+              "PutObjectsApi" : "https://api.restful-api.dev/objects/ff8081819782e69e019bbb3a5eea3a86",
+              "DeleteObjectsApi" : "https://api.restful-api.dev/objects/ff8081819782e69e019bc60e1e135b82",
+              "APIChaining" : "https://api.restful-api.dev/objects",
+
+               "AuthGetApi": "https://reqres.in/api/users?page=2",
+               "ProjectApiKey": "reqres_15a4933fc23e4958815dd6a84da489a4"
+              
+
+    }
+

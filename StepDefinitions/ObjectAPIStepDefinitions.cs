@@ -16,7 +16,6 @@ using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using static System.Runtime.InteropServices.JavaScript.JSType;
-//Branch A
 namespace API.StepDefinitions
 {
     [Binding]

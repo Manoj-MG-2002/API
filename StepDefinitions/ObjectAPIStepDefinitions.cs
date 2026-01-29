@@ -21,6 +21,7 @@ namespace API.StepDefinitions
     [Binding]
     public class ObjectAPIStepDefinitions(ScenarioContext scenarioContext)
     {
+        //for rebase
         public string getEndPoint;
         public string postEndpoint;
         public string putEndpoint;

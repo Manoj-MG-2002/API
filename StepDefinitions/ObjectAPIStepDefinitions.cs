@@ -64,8 +64,8 @@ namespace API.StepDefinitions
             //var objects = JsonSerializer.Deserialize<List<ObjectResponse>>(responseBody);
             var objects = JsonConvert.DeserializeObject<List<ObjectResponse>>(responseBody);
 
-            var nameExists = objects.Any(obj => obj.name == productName);
-            Assert.That(nameExists, Is.True,$"Expected product '{productName}' was not found in the response");
+            var nameExist = objects.Any(obj => obj.name == productName);
+            Assert.That(nameExist, Is.True,$"Expected product '{productName}' was not found in the response");
 
 
 

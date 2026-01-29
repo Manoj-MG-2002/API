@@ -27,6 +27,7 @@ namespace API.StepDefinitions
         public string postEndpoint;
         public string putEndpoint;
         public string deleteEndpoint;
+        public string main;
 
         public HttpResponseMessage response;
         public HttpResponseMessage postResponse;

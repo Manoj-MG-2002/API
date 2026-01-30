@@ -61,7 +61,6 @@ namespace API.StepDefinitions
         public async Task ThenTheResponseShouldContain(string productName)
         {
             var responseBody = await response.Content.ReadAsStringAsync();
-            //var objects = JsonSerializer.Deserialize<List<ObjectResponse>>(responseBody);
             var objects = JsonConvert.DeserializeObject<List<ObjectResponse>>(responseBody);
 
             var nameExist = objects.Any(obj => obj.name == productName);
@@ -75,8 +74,6 @@ namespace API.StepDefinitions
         public async Task ThenTheUserGetTheListOfNames()
         {
             var responseBody = await response.Content.ReadAsStringAsync();
-
-            //var objects = JsonSerializer.Deserialize<List<ObjectResponse>>(responseBody);
             var objects = JsonConvert.DeserializeObject<List<ObjectResponse>>(responseBody);
 
             foreach (var obj in objects)
@@ -114,7 +111,6 @@ namespace API.StepDefinitions
 
 
             };
-            //json = JsonSerializer.Serialize(requestBody);
             json = JsonConvert.SerializeObject(requestBody);
 
         }
@@ -128,7 +124,6 @@ namespace API.StepDefinitions
             var content = new StringContent(json, Encoding.UTF8, "application/json");
             postResponse = await client.PostAsync(postEndpoint, content);
             var responseBody = await postResponse.Content.ReadAsStringAsync();
-            //var objects = JsonSerializer.Deserialize<ObjectRequestBody>(responseBody);
             var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(responseBody);
             TestContext.WriteLine("Name: " + objects.name);
             TestContext.WriteLine("Year: " + objects.Data.year);
@@ -149,7 +144,6 @@ namespace API.StepDefinitions
         public async Task ThenTheResponseShouldContainName(string onePlus)
         {
             var responseBody = await postResponse.Content.ReadAsStringAsync();
-            //var objects = JsonSerializer.Deserialize<ObjectRequestBody>(responseBody);
             var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(responseBody);
             Assert.That(objects.name, Is.EqualTo(onePlus));
         }
@@ -182,7 +176,6 @@ namespace API.StepDefinitions
 
 
             };
-            //json = JsonSerializer.Serialize(putRequestBody);
             json = JsonConvert.SerializeObject(putRequestBody);
 
         }
@@ -194,7 +187,6 @@ namespace API.StepDefinitions
             var content = new StringContent(json, Encoding.UTF8, "application/json");
             putResponse = await client.PutAsync(putEndpoint, content);
             var responseBody = await putResponse.Content.ReadAsStringAsync();
-            //var objects = JsonSerializer.Deserialize<ObjectRequestBody>(responseBody);
             var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(responseBody);
             TestContext.WriteLine("Name: " + objects.name);
             TestContext.WriteLine("Year: " + objects.Data.year);
@@ -317,7 +309,6 @@ namespace API.StepDefinitions
             var responseBody = await postResponse.Content.ReadAsStringAsync();
             var objects = JsonConvert.DeserializeObject<ObjectResponse>(responseBody);
             scenarioContext["ObjectID"] = objects.id;
-            //objectId = objects.id;
             TestContext.WriteLine("The stored object id is "+objects.id);
 
         }

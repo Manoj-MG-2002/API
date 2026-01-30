@@ -13,7 +13,7 @@ namespace API.Responses
        {
 
         public string id { get; set; }
-        public string name { get; set; }
+        public  string name { get; set; }
 
         [JsonProperty("data")]
         public ObjectData Data { get; set; }

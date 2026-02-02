@@ -9,9 +9,9 @@
     Then the user get the List of Names
     Examples: 
      | Product Name      |
-     | Apple MacBook Pro |
-     | Asus              |
+     | Google Pixel 6 Pro|
      | Apple AirPods     |
+     | Apple iPad Air    |
 
 
 Scenario: Create a new object using POST API
@@ -75,6 +75,9 @@ When I send a post request
 Then the invalid JSON format of response should be 400
 
 
-
+Scenario:Verify the API behaviour without API key for GET method
+Given the endpoint for without apikey is configured
+When i send a get request for without apikey is configured
+Then the without apikey of response should be 403
 
    

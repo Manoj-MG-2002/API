@@ -183,3 +183,6 @@ C:\Users\EMINENCE\source\repos\API\API\obj\Debug\net8.0\API.genruntimeconfig.cac
 C:\Users\EMINENCE\source\repos\API\API\obj\Debug\net8.0\ref\API.dll
 C:\Users\EMINENCE\source\repos\API\API\bin\Debug\net8.0\Utilities\appSetting.json
 C:\Users\EMINENCE\source\repos\API\API\obj\Debug\net8.0\API.sourcelink.json
+C:\Users\EMINENCE\source\repos\API\API\bin\Debug\net8.0\RestSharp.dll
+C:\Users\EMINENCE\source\repos\API\API\obj\Debug\net8.0\API.ProcessFeatureFileInputs.cache
+C:\Users\EMINENCE\source\repos\API\API\obj\Debug\net8.0\NUnit.AssemblyHooks.API.cs

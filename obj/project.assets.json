@@ -11,10 +11,10 @@
           "lib/netstandard2.0/CucumberExpressions.dll": {}
         }
       },
-      "Cucumber.HtmlFormatter/21.15.1": {
+      "Cucumber.HtmlFormatter/22.2.0": {
         "type": "package",
         "dependencies": {
-          "Cucumber.Messages": "29.0.1"
+          "Cucumber.Messages": "30.1.0"
         },
         "compile": {
           "lib/netstandard2.0/Cucumber.HtmlFormatter.dll": {
@@ -27,7 +27,7 @@
           }
         }
       },
-      "Cucumber.Messages/29.0.1": {
+      "Cucumber.Messages/30.1.0": {
         "type": "package",
         "compile": {
           "lib/netstandard2.0/Cucumber.Messages.dll": {
@@ -748,12 +748,12 @@
           "build/net8.0/NUnit3TestAdapter.targets": {}
         }
       },
-      "Reqnroll/3.2.0": {
+      "Reqnroll/3.3.3": {
         "type": "package",
         "dependencies": {
           "Cucumber.CucumberExpressions": "17.1.0",
-          "Cucumber.HtmlFormatter": "21.15.1",
-          "Cucumber.Messages": "29.0.1",
+          "Cucumber.HtmlFormatter": "22.2.0",
+          "Cucumber.Messages": "30.1.0",
           "Gherkin": "35.0.0",
           "Microsoft.Bcl.AsyncInterfaces": "9.0.6",
           "Microsoft.Extensions.DependencyModel": "8.0.2",
@@ -776,12 +776,12 @@
           "build/Reqnroll.targets": {}
         }
       },
-      "Reqnroll.NUnit/3.2.0": {
+      "Reqnroll.NUnit/3.3.3": {
         "type": "package",
         "dependencies": {
           "NUnit": "3.13.1",
-          "Reqnroll": "[3.2.0]",
-          "Reqnroll.Tools.MsBuild.Generation": "[3.2.0]"
+          "Reqnroll": "3.3.3",
+          "Reqnroll.Tools.MsBuild.Generation": "3.3.3"
         },
         "compile": {
           "lib/netstandard2.0/Reqnroll.NUnit.ReqnrollPlugin.dll": {}
@@ -794,7 +794,7 @@
           "build/Reqnroll.NUnit.targets": {}
         }
       },
-      "Reqnroll.Tools.MsBuild.Generation/3.2.0": {
+      "Reqnroll.Tools.MsBuild.Generation/3.3.3": {
         "type": "package",
         "build": {
           "build/Reqnroll.Tools.MsBuild.Generation.props": {},
@@ -802,6 +802,19 @@
         },
         "buildMultiTargeting": {
           "buildMultiTargeting/Reqnroll.Tools.MsBuild.Generation.props": {}
+        }
+      },
+      "RestSharp/113.1.0": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/RestSharp.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/RestSharp.dll": {
+            "related": ".xml"
+          }
         }
       },
       "System.Collections.Immutable/8.0.0": {
@@ -900,30 +913,30 @@
         "lib/netstandard2.0/CucumberExpressions.dll"
       ]
     },
-    "Cucumber.HtmlFormatter/21.15.1": {
-      "sha512": "At28t7VZsS8ccscrD0zjUpp02QeRz2MrBLvpSzO4eL6OD76HoPdCSN4aNyg3q5RD+t21uYpIQq0N2XR6J0MB0A==",
+    "Cucumber.HtmlFormatter/22.2.0": {
+      "sha512": "hlP9GGzRADDKh0/GEt2aWD9G08qEDD4z6TC6iqJt3xH8kiU3iAbg1rOCtorN13zNdaaVxdraHzznWTMT/DnM1g==",
       "type": "package",
-      "path": "cucumber.htmlformatter/21.15.1",
+      "path": "cucumber.htmlformatter/22.2.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "README.md",
         "cucumber-mark-green-128.png",
-        "cucumber.htmlformatter.21.15.1.nupkg.sha512",
+        "cucumber.htmlformatter.22.2.0.nupkg.sha512",
         "cucumber.htmlformatter.nuspec",
         "lib/netstandard2.0/Cucumber.HtmlFormatter.dll",
         "lib/netstandard2.0/Cucumber.HtmlFormatter.xml"
       ]
     },
-    "Cucumber.Messages/29.0.1": {
-      "sha512": "R2oo/wR3mXrbdK04Yraf+KhB01f/lyBkLQZcdxYt9XKE6tV+Af45MEk+jfbsew1SVvrAO0WvkIRwGYUozKCJvQ==",
+    "Cucumber.Messages/30.1.0": {
+      "sha512": "HDfIzDd7JFDEwiNHpgOHBPEiyVjXQws+CEnVb+Lwiq58jHNA/xYwmTswbqknOxcAejCRFP1de/hHHw+ZuTzV6A==",
       "type": "package",
-      "path": "cucumber.messages/29.0.1",
+      "path": "cucumber.messages/30.1.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "cucumber-mark-green-128.png",
-        "cucumber.messages.29.0.1.nupkg.sha512",
+        "cucumber.messages.30.1.0.nupkg.sha512",
         "cucumber.messages.nuspec",
         "lib/netstandard2.0/Cucumber.Messages.dll",
         "lib/netstandard2.0/Cucumber.Messages.xml"
@@ -1773,54 +1786,55 @@
         "nunit_256.png"
       ]
     },
-    "Reqnroll/3.2.0": {
-      "sha512": "DpNsTy68QmFMmYNEqAUurP7R/o8MynhS+dEQizd2lv7VoyVXSu1S2ewprGwCzo2zv4rjjN9zd4bpR6FHx6SXlg==",
+    "Reqnroll/3.3.3": {
+      "sha512": "3f4zOQraEDna8x3yZ9sEuPz4eQ60XsVIyYCr9RnzgK9cfb6ykGxWxkYadj7tq3hP+Qy6ox3va8Ma2p18xzRlig==",
       "type": "package",
-      "path": "reqnroll/3.2.0",
+      "path": "reqnroll/3.3.3",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "CHANGELOG.md",
-        "LICENSE",
-        "Licenses/Cucumber.CucumberExpressions-LICENSE-MIT.txt",
-        "Licenses/Cucumber.HtmlFormatter-LICENSE-MIT.txt",
-        "Licenses/Cucumber.Messages-LICENSE-MIT.txt",
-        "Licenses/Cucumber.React-Components-LICENSE-MIT.txt",
-        "Licenses/Gherkin-LICENSE-MIT.txt",
+        "Cucumber.CucumberExpressions-LICENSE-MIT.txt",
+        "Cucumber.HtmlFormatter-LICENSE-MIT.txt",
+        "Cucumber.Messages-LICENSE-MIT.txt",
+        "Cucumber.React-Components-LICENSE-MIT.txt",
+        "Gherkin-LICENSE-MIT.txt",
         "README.md",
+        "assets/icon.png",
         "build/Reqnroll.targets",
-        "images/reqnroll-icon.png",
         "lib/netstandard2.0/Reqnroll.ExternalAnnotations.xml",
         "lib/netstandard2.0/Reqnroll.Utils.dll",
         "lib/netstandard2.0/Reqnroll.dll",
         "lib/netstandard2.0/Reqnroll.xml",
-        "reqnroll.3.2.0.nupkg.sha512",
+        "reqnroll.3.3.3.nupkg.sha512",
         "reqnroll.nuspec"
       ]
     },
-    "Reqnroll.NUnit/3.2.0": {
-      "sha512": "dbwSl2Jerzq3p9pEQV2LMPeRt3Fflj8ulncH6f+XvfOLMcHaxb8HxKCHTMIwMZchwziayOWDlV2OTaUYz+Kefg==",
+    "Reqnroll.NUnit/3.3.3": {
+      "sha512": "BCBwwdEAQa5+htOnk3XlVOlb/9NzQ7Vv/zknKWReCOmg61nk95kZ5R9iYoqFEgtny3/vb+bghGNBIHrWEcOJwA==",
       "type": "package",
-      "path": "reqnroll.nunit/3.2.0",
+      "path": "reqnroll.nunit/3.3.3",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "LICENSE",
+        "assets/icon.png",
         "build/NUnit.AssemblyHooks.cs",
         "build/NUnit.AssemblyHooks.vb",
         "build/Reqnroll.NUnit.props",
         "build/Reqnroll.NUnit.targets",
+        "build/Reqnroll.TestFrameworkAdapter.props",
+        "build/Reqnroll.TestFrameworkAdapter.targets",
+        "build/netstandard2.0/Reqnroll.NUnit.Generator.ReqnrollPlugin.deps.json",
         "build/netstandard2.0/Reqnroll.NUnit.Generator.ReqnrollPlugin.dll",
-        "images/reqnroll-icon.png",
         "lib/netstandard2.0/Reqnroll.NUnit.ReqnrollPlugin.dll",
-        "reqnroll.nunit.3.2.0.nupkg.sha512",
+        "reqnroll.nunit.3.3.3.nupkg.sha512",
         "reqnroll.nunit.nuspec"
       ]
     },
-    "Reqnroll.Tools.MsBuild.Generation/3.2.0": {
-      "sha512": "QF4d1k2Lq0j8fBks+Tgt3IXYuTG7+RT4SM5vhbpMdsBf8nPfmPpaSifgke9qtExVsqCnAKfNo4bC2V1S0e4Mlg==",
+    "Reqnroll.Tools.MsBuild.Generation/3.3.3": {
+      "sha512": "hKh06b4dKTy8YzcyCmtH3pH6dPZ5v4xhHvZ6Rq4AlDQgzvqtkqcgtAMYJEjMtvnaNfJVQcg6pZSi9s2w/zX50g==",
       "type": "package",
-      "path": "reqnroll.tools.msbuild.generation/3.2.0",
+      "path": "reqnroll.tools.msbuild.generation/3.3.3",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -1877,6 +1891,7 @@
         "build/netstandard2.0/Microsoft.Win32.Registry.dll",
         "build/netstandard2.0/Reqnroll.Generator.dll",
         "build/netstandard2.0/Reqnroll.Parser.dll",
+        "build/netstandard2.0/Reqnroll.Tools.MsBuild.Generation.deps.json",
         "build/netstandard2.0/Reqnroll.Tools.MsBuild.Generation.dll",
         "build/netstandard2.0/Reqnroll.Utils.dll",
         "build/netstandard2.0/Reqnroll.dll",
@@ -1907,8 +1922,33 @@
         "build/netstandard2.0/System.Threading.Tasks.Dataflow.dll",
         "build/netstandard2.0/System.Threading.Tasks.Extensions.dll",
         "buildMultiTargeting/Reqnroll.Tools.MsBuild.Generation.props",
-        "reqnroll.tools.msbuild.generation.3.2.0.nupkg.sha512",
+        "reqnroll.tools.msbuild.generation.3.3.3.nupkg.sha512",
         "reqnroll.tools.msbuild.generation.nuspec"
+      ]
+    },
+    "RestSharp/113.1.0": {
+      "sha512": "poNb3XPzF0Rxp+XW9e7U+TZOIjABkGEYd0cGuNIstcRZTU8ES6+7tpbZ55+0XpxwnxxU8nSAZ89p6WUKI+Cg+A==",
+      "type": "package",
+      "path": "restsharp/113.1.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "lib/net10.0/RestSharp.dll",
+        "lib/net10.0/RestSharp.xml",
+        "lib/net471/RestSharp.dll",
+        "lib/net471/RestSharp.xml",
+        "lib/net48/RestSharp.dll",
+        "lib/net48/RestSharp.xml",
+        "lib/net8.0/RestSharp.dll",
+        "lib/net8.0/RestSharp.xml",
+        "lib/net9.0/RestSharp.dll",
+        "lib/net9.0/RestSharp.xml",
+        "lib/netstandard2.0/RestSharp.dll",
+        "lib/netstandard2.0/RestSharp.xml",
+        "restsharp.113.1.0.nupkg.sha512",
+        "restsharp.nuspec",
+        "restsharp.png"
       ]
     },
     "System.Collections.Immutable/8.0.0": {
@@ -2108,7 +2148,8 @@
       "Microsoft.NET.Test.Sdk >= 18.0.1",
       "NUnit3TestAdapter >= 6.1.0",
       "Newtonsoft.Json >= 13.0.4",
-      "Reqnroll.NUnit >= 3.2.0",
+      "Reqnroll.NUnit >= 3.3.3",
+      "RestSharp >= 113.1.0",
       "nunit >= 4.4.0"
     ]
   },
@@ -2171,7 +2212,11 @@
           },
           "Reqnroll.NUnit": {
             "target": "Package",
-            "version": "[3.2.0, )"
+            "version": "[3.3.3, )"
+          },
+          "RestSharp": {
+            "target": "Package",
+            "version": "[113.1.0, )"
           },
           "nunit": {
             "target": "Package",

@@ -105,15 +105,15 @@ namespace API.Features
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/RequestAPI.feature.ndjson", 13);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/RequestAPI.feature.ndjson", 14);
         }
         
         [global::NUnit.Framework.TestAttribute()]
         [global::NUnit.Framework.DescriptionAttribute("Verify Apple MacBook Pro object details")]
         [global::NUnit.Framework.CategoryAttribute("tag1")]
-        [global::NUnit.Framework.TestCaseAttribute("Apple MacBook Pro", "0", null)]
-        [global::NUnit.Framework.TestCaseAttribute("Asus", "1", null)]
-        [global::NUnit.Framework.TestCaseAttribute("Apple AirPods", "2", null)]
+        [global::NUnit.Framework.TestCaseAttribute("Google Pixel 6 Pro", "0", null)]
+        [global::NUnit.Framework.TestCaseAttribute("Apple AirPods", "1", null)]
+        [global::NUnit.Framework.TestCaseAttribute("Apple iPad Air", "2", null)]
         public async global::System.Threading.Tasks.Task VerifyAppleMacBookProObjectDetails(string productName, string @__pickleIndex, string[] exampleTags)
         {
             string[] @__tags = new string[] {
@@ -458,6 +458,39 @@ await testRunner.WhenAsync("I send a post request", ((string)(null)), ((global::
 #line hidden
 #line 75
 await testRunner.ThenAsync("the invalid JSON format of response should be 400", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+#line hidden
+            }
+            await this.ScenarioCleanupAsync();
+        }
+        
+        [global::NUnit.Framework.TestAttribute()]
+        [global::NUnit.Framework.DescriptionAttribute("Verify the API behaviour without API key for GET method")]
+        public async global::System.Threading.Tasks.Task VerifyTheAPIBehaviourWithoutAPIKeyForGETMethod()
+        {
+            string[] tagsOfScenario = ((string[])(null));
+            global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
+            string pickleIndex = "11";
+            global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Verify the API behaviour without API key for GET method", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
+            string[] tagsOfRule = ((string[])(null));
+            global::Reqnroll.RuleInfo ruleInfo = null;
+#line 78
+this.ScenarioInitialize(scenarioInfo, ruleInfo);
+#line hidden
+            if ((global::Reqnroll.TagHelper.ContainsIgnoreTag(scenarioInfo.CombinedTags) || global::Reqnroll.TagHelper.ContainsIgnoreTag(featureTags)))
+            {
+                await testRunner.SkipScenarioAsync();
+            }
+            else
+            {
+                await this.ScenarioStartAsync();
+#line 79
+await testRunner.GivenAsync("the endpoint for without apikey is configured", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+#line hidden
+#line 80
+await testRunner.WhenAsync("i send a get request for without apikey is configured", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
+#line hidden
+#line 81
+await testRunner.ThenAsync("the without apikey of response should be 403", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

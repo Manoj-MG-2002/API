@@ -7,6 +7,7 @@ using NUnit.Framework;
 using NUnit.Framework.Interfaces;
 using Reqnroll;
 using Reqnroll.Formatters.PayloadProcessing.Cucumber;
+using RestSharp;
 using System;
 using System.Net;
 using System.Security.Cryptography;
@@ -27,16 +28,26 @@ namespace API.StepDefinitions
         public string postEndpoint;
         public string putEndpoint;
         public string deleteEndpoint;
+
         public HttpResponseMessage response;
         public HttpResponseMessage postResponse;
         public HttpResponseMessage putResponse;
         public HttpResponseMessage deleteResponse;
         public HttpResponseMessage negativeResponse;
 
+        public RestRequest request;
+
+        public RestResponse getRestResponse;
+        public RestResponse postRestResponse;
+        public RestResponse putRestResponse;
+        public RestResponse deleteRestResponse; 
+
         public string json;
         //private string objectId;
 
         HttpClient client = new HttpClient();
+
+        RestClient restClient = new RestClient();
 
         [Given("the GET API endpoint is configured")]
         public void GivenTheGETAPIEndpointIsConfigured()
@@ -48,21 +59,21 @@ namespace API.StepDefinitions
         [When("I send a GET request")]
         public async Task WhenISendAGETRequest()
         {
-            response = await client.GetAsync(getEndPoint);
+            var request = new RestRequest(getEndPoint,Method.Get);
+            getRestResponse = await restClient.GetAsync(request);
         }
 
         [Then("the response status code should be {int}")]
         public void ThenTheResponseStatusCodeShouldBe(int p0)
         {
-            Assert.That((int)response.StatusCode, Is.EqualTo(p0));
+            Assert.That((int)getRestResponse.StatusCode, Is.EqualTo(p0));
 
         }
 
         [Then("the response should contain {string}")]
         public async Task ThenTheResponseShouldContain(string productName)
         {
-            var responseBody = await response.Content.ReadAsStringAsync();
-            var objects = JsonConvert.DeserializeObject<List<ObjectResponse>>(responseBody);
+            var objects = JsonConvert.DeserializeObject<List<ObjectResponse>>(getRestResponse.Content);
 
             var nameExist = objects.Any(obj => obj.name == productName);
             Assert.That(nameExist, Is.True,$"Expected product '{productName}' was not found in the response");
@@ -74,8 +85,7 @@ namespace API.StepDefinitions
         [Then("the user get the List of Names")]
         public async Task ThenTheUserGetTheListOfNames()
         {
-            var responseBody = await response.Content.ReadAsStringAsync();
-            var objects = JsonConvert.DeserializeObject<List<ObjectResponse>>(responseBody);
+            var objects = JsonConvert.DeserializeObject<List<ObjectResponse>>(getRestResponse.Content);
 
             foreach (var obj in objects)
             {
@@ -121,11 +131,11 @@ namespace API.StepDefinitions
         [When("I send a POST request")]
         public async Task WhenISendAPOSTRequest()
         {
-
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
-            postResponse = await client.PostAsync(postEndpoint, content);
-            var responseBody = await postResponse.Content.ReadAsStringAsync();
-            var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(responseBody);
+            var request = new RestRequest(postEndpoint, Method.Post);
+            request.AddHeader("Content-Type", "application/json");
+            request.AddStringBody(json,DataFormat.Json);
+            postRestResponse = await restClient.PostAsync(request);
+            var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(postRestResponse.Content);
             TestContext.WriteLine("Name: " + objects.name);
             TestContext.WriteLine("Year: " + objects.Data.year);
             TestContext.WriteLine("Price: " + objects.Data.price);
@@ -137,15 +147,14 @@ namespace API.StepDefinitions
         [Then("the post response status code should be {int}")]
         public void ThenThePostResponseStatusCodeShouldBe(int postStatus)
         {
-            Assert.That((int)postResponse.StatusCode, Is.EqualTo(postStatus));
+            Assert.That((int)postRestResponse.StatusCode, Is.EqualTo(postStatus));
         }
 
 
         [Then("the response should contain name {string}")]
         public async Task ThenTheResponseShouldContainName(string onePlus)
         {
-            var responseBody = await postResponse.Content.ReadAsStringAsync();
-            var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(responseBody);
+            var objects = JsonConvert.DeserializeObject<ObjectRequestBody>(postRestResponse.Content);
             Assert.That(objects.name, Is.EqualTo(onePlus));
         }
 
@@ -412,17 +421,16 @@ namespace API.StepDefinitions
         [Given("the API key is set")]
         public void GivenTheAPIKeyIsSet()
         {
-            string apiKey = AppSettings.config.ProjectApiKey;
-            client.DefaultRequestHeaders.Add("x-api-key",apiKey);
+            request = new RestRequest(getEndPoint, Method.Get);
+            request.AddHeader("x-api-key",AppSettings.config.ProjectApiKey);
+  
         }
 
         [When("I send the GET request")]
         public async Task WhenISendTheGETRequest()
         {
-            response = await client.GetAsync(getEndPoint);
-
-            var responseBody = await response.Content.ReadAsStringAsync();
-            var objects = JsonConvert.DeserializeObject<AuthDemo>(responseBody);
+            getRestResponse = await restClient.GetAsync(request);
+            var objects = JsonConvert.DeserializeObject<AuthDemo>(getRestResponse.Content);
 
             foreach(var users in objects.Data)
             {
@@ -433,7 +441,7 @@ namespace API.StepDefinitions
         [Then("the response status code for get data should be {int}")]
         public void ThenTheResponseStatusCodeForGetDataShouldBe(int getStatus)
         {
-            Assert.That((int)response.StatusCode, Is.EqualTo(getStatus));
+            Assert.That((int)getRestResponse.StatusCode, Is.EqualTo(getStatus));
 
         }
 
@@ -516,6 +524,35 @@ namespace API.StepDefinitions
         {
             Assert.That((int)postResponse.StatusCode,Is.EqualTo(statusCode));
         }
+
+        //Without API key
+        [Given("the endpoint for without apikey is configured")]
+        public void GivenTheEndpointForWithoutApikeyIsConfigured()
+        {
+            getEndPoint = AppSettings.config.AuthGetApi;
+        }
+
+        [When("i send a get request for without apikey is configured")]
+        public async Task WhenISendAGetRequestForWithoutApikeyIsConfigured()
+        {
+            var options = new RestClientOptions
+            {
+                ThrowOnAnyError = false
+            };
+
+            restClient = new RestClient(options);
+            request = new RestRequest(getEndPoint, Method.Get);
+            getRestResponse = await restClient.ExecuteAsync(request);
+
+        }
+
+        [Then("the without apikey of response should be {int}")]
+        public void ThenTheWithoutApikeyOfResponseShouldBe(int statusCode)
+        {
+            Assert.That((int)getRestResponse.StatusCode, Is.EqualTo(statusCode));
+            TestContext.WriteLine((int)getRestResponse.StatusCode);
+        }
+
 
     }
 }

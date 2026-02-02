@@ -11,7 +11,8 @@
           "Microsoft.NET.Test.Sdk": "18.0.1",
           "NUnit3TestAdapter": "6.1.0",
           "Newtonsoft.Json": "13.0.4",
-          "Reqnroll.NUnit": "3.2.0",
+          "Reqnroll.NUnit": "3.3.3",
+          "RestSharp": "113.1.0",
           "NUnit": "4.4.0"
         },
         "runtime": {
@@ -26,28 +27,28 @@
           }
         }
       },
-      "Cucumber.HtmlFormatter/21.15.1": {
+      "Cucumber.HtmlFormatter/22.2.0": {
         "dependencies": {
-          "Cucumber.Messages": "29.0.1"
+          "Cucumber.Messages": "30.1.0"
         },
         "runtime": {
           "lib/netstandard2.0/Cucumber.HtmlFormatter.dll": {
-            "assemblyVersion": "21.15.1.0",
-            "fileVersion": "21.15.1.0"
+            "assemblyVersion": "22.2.0.0",
+            "fileVersion": "22.2.0.0"
           }
         }
       },
-      "Cucumber.Messages/29.0.1": {
+      "Cucumber.Messages/30.1.0": {
         "runtime": {
           "lib/netstandard2.0/Cucumber.Messages.dll": {
-            "assemblyVersion": "29.0.1.0",
-            "fileVersion": "29.0.1.0"
+            "assemblyVersion": "30.1.0.0",
+            "fileVersion": "30.1.0.0"
           }
         }
       },
       "Gherkin/35.0.0": {
         "dependencies": {
-          "Cucumber.Messages": "29.0.1"
+          "Cucumber.Messages": "30.1.0"
         },
         "runtime": {
           "lib/netstandard2.0/Gherkin.dll": {
@@ -633,11 +634,11 @@
           "Microsoft.Testing.Platform.MSBuild": "2.0.2"
         }
       },
-      "Reqnroll/3.2.0": {
+      "Reqnroll/3.3.3": {
         "dependencies": {
           "Cucumber.CucumberExpressions": "17.1.0",
-          "Cucumber.HtmlFormatter": "21.15.1",
-          "Cucumber.Messages": "29.0.1",
+          "Cucumber.HtmlFormatter": "22.2.0",
+          "Cucumber.Messages": "30.1.0",
           "Gherkin": "35.0.0",
           "Microsoft.Bcl.AsyncInterfaces": "9.0.6",
           "Microsoft.Extensions.DependencyModel": "8.0.2",
@@ -654,15 +655,23 @@
           }
         }
       },
-      "Reqnroll.NUnit/3.2.0": {
+      "Reqnroll.NUnit/3.3.3": {
         "dependencies": {
           "NUnit": "4.4.0",
-          "Reqnroll": "3.2.0"
+          "Reqnroll": "3.3.3"
         },
         "runtime": {
           "lib/netstandard2.0/Reqnroll.NUnit.ReqnrollPlugin.dll": {
             "assemblyVersion": "3.0.0.0",
             "fileVersion": "3.0.0.0"
+          }
+        }
+      },
+      "RestSharp/113.1.0": {
+        "runtime": {
+          "lib/net8.0/RestSharp.dll": {
+            "assemblyVersion": "113.1.0.0",
+            "fileVersion": "113.1.0.0"
           }
         }
       },
@@ -689,19 +698,19 @@
       "path": "cucumber.cucumberexpressions/17.1.0",
       "hashPath": "cucumber.cucumberexpressions.17.1.0.nupkg.sha512"
     },
-    "Cucumber.HtmlFormatter/21.15.1": {
+    "Cucumber.HtmlFormatter/22.2.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-At28t7VZsS8ccscrD0zjUpp02QeRz2MrBLvpSzO4eL6OD76HoPdCSN4aNyg3q5RD+t21uYpIQq0N2XR6J0MB0A==",
-      "path": "cucumber.htmlformatter/21.15.1",
-      "hashPath": "cucumber.htmlformatter.21.15.1.nupkg.sha512"
+      "sha512": "sha512-hlP9GGzRADDKh0/GEt2aWD9G08qEDD4z6TC6iqJt3xH8kiU3iAbg1rOCtorN13zNdaaVxdraHzznWTMT/DnM1g==",
+      "path": "cucumber.htmlformatter/22.2.0",
+      "hashPath": "cucumber.htmlformatter.22.2.0.nupkg.sha512"
     },
-    "Cucumber.Messages/29.0.1": {
+    "Cucumber.Messages/30.1.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-R2oo/wR3mXrbdK04Yraf+KhB01f/lyBkLQZcdxYt9XKE6tV+Af45MEk+jfbsew1SVvrAO0WvkIRwGYUozKCJvQ==",
-      "path": "cucumber.messages/29.0.1",
-      "hashPath": "cucumber.messages.29.0.1.nupkg.sha512"
+      "sha512": "sha512-HDfIzDd7JFDEwiNHpgOHBPEiyVjXQws+CEnVb+Lwiq58jHNA/xYwmTswbqknOxcAejCRFP1de/hHHw+ZuTzV6A==",
+      "path": "cucumber.messages/30.1.0",
+      "hashPath": "cucumber.messages.30.1.0.nupkg.sha512"
     },
     "Gherkin/35.0.0": {
       "type": "package",
@@ -822,19 +831,26 @@
       "path": "nunit3testadapter/6.1.0",
       "hashPath": "nunit3testadapter.6.1.0.nupkg.sha512"
     },
-    "Reqnroll/3.2.0": {
+    "Reqnroll/3.3.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-DpNsTy68QmFMmYNEqAUurP7R/o8MynhS+dEQizd2lv7VoyVXSu1S2ewprGwCzo2zv4rjjN9zd4bpR6FHx6SXlg==",
-      "path": "reqnroll/3.2.0",
-      "hashPath": "reqnroll.3.2.0.nupkg.sha512"
+      "sha512": "sha512-3f4zOQraEDna8x3yZ9sEuPz4eQ60XsVIyYCr9RnzgK9cfb6ykGxWxkYadj7tq3hP+Qy6ox3va8Ma2p18xzRlig==",
+      "path": "reqnroll/3.3.3",
+      "hashPath": "reqnroll.3.3.3.nupkg.sha512"
     },
-    "Reqnroll.NUnit/3.2.0": {
+    "Reqnroll.NUnit/3.3.3": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-dbwSl2Jerzq3p9pEQV2LMPeRt3Fflj8ulncH6f+XvfOLMcHaxb8HxKCHTMIwMZchwziayOWDlV2OTaUYz+Kefg==",
-      "path": "reqnroll.nunit/3.2.0",
-      "hashPath": "reqnroll.nunit.3.2.0.nupkg.sha512"
+      "sha512": "sha512-BCBwwdEAQa5+htOnk3XlVOlb/9NzQ7Vv/zknKWReCOmg61nk95kZ5R9iYoqFEgtny3/vb+bghGNBIHrWEcOJwA==",
+      "path": "reqnroll.nunit/3.3.3",
+      "hashPath": "reqnroll.nunit.3.3.3.nupkg.sha512"
+    },
+    "RestSharp/113.1.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-poNb3XPzF0Rxp+XW9e7U+TZOIjABkGEYd0cGuNIstcRZTU8ES6+7tpbZ55+0XpxwnxxU8nSAZ89p6WUKI+Cg+A==",
+      "path": "restsharp/113.1.0",
+      "hashPath": "restsharp.113.1.0.nupkg.sha512"
     },
     "System.Threading.Channels/9.0.6": {
       "type": "package",

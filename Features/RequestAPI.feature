@@ -56,8 +56,23 @@ Then the put response status code should be 200
     Then the response status code for get data should be 200
 
 
+Scenario:Verify the Unsupported HTTP method
+Given the get endpoint is configured
+When  i send the put request
+Then the response status should be 405
 
+Scenario: Verify API behavior with Invalid query parameter
+Given the endpoint is configured
+When I send that end point with invalid parameter "<Param>"
+Then the Invalid query parameter of response status should be 404
+Examples: 
+| Param   |
+| <param> |
 
+Scenario: Verify API behaviour with invalid JSON format
+Given the endpoint for invalid JSON format is configured
+When I send a post request
+Then the invalid JSON format of response should be 400
 
 
 

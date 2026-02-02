@@ -31,6 +31,7 @@ namespace API.StepDefinitions
         public HttpResponseMessage postResponse;
         public HttpResponseMessage putResponse;
         public HttpResponseMessage deleteResponse;
+        public HttpResponseMessage negativeResponse;
 
         public string json;
         //private string objectId;
@@ -436,6 +437,85 @@ namespace API.StepDefinitions
 
         }
 
+
+        //Negative Scenarios
+        //Unsupported Http Method
+        [Given("the get endpoint is configured")]
+        public void GivenTheGetEndpointIsConfigured()
+        {
+            getEndPoint = AppSettings.config.GetObjectsApi;
+
+        }
+
+        [When("i send the put request")]
+        public async Task WhenISendThePostRequest()
+        {
+            var putRequest = new HttpRequestMessage(HttpMethod.Put, getEndPoint);
+            negativeResponse = await client.SendAsync(putRequest);
+        }
+
+        [Then("the response status should be {int}")]
+        public void ThenTheResponseStatusShouldBe(int statusCode)
+        {
+            Assert.That((int)negativeResponse.StatusCode, Is.EqualTo(statusCode));
+            TestContext.WriteLine("The Status Code is " + (int)negativeResponse.StatusCode);
+        }
+
+        //Invalid Parameter
+        [Given("the endpoint is configured")]
+        public void GivenTheEndpointIsConfigured()
+        {
+            getEndPoint = AppSettings.config.GetObjectsApi; 
+        }
+
+        [When("I send that end point with invalid parameter {string}")]
+        public async Task WhenISendThatEndPointWithInvalidParameter(string param)
+        {
+            response = await client.GetAsync(getEndPoint+param);
+            TestContext.WriteLine(getEndPoint+param);
+        }
+
+        [Then("the Invalid query parameter of response status should be {int}")]
+        public void ThenTheInvalidQueryParameterOfResponseStatusShouldBe(int statusCode)
+        {
+            Assert.That((int)response.StatusCode,Is.EqualTo(statusCode));
+            TestContext.WriteLine(statusCode);
+        }
+
+        //Invalid JSON format -POST
+        [Given("the endpoint for invalid JSON format is configured")]
+        public void GivenTheEndpointForInvalidJSONFormatIsConfigured()
+        {
+           postEndpoint = AppSettings.config.PostObjectsApi;
+        }
+
+        [When("I send a post request")]
+        public async Task WhenISendAPostRequest()
+        {
+            string invalidJson = @"{
+                  ""name"": ""MotoRola"",
+                  ""data"": {
+                  ""year"": 2026,
+                  ""price"": 25000,
+                  ""cpu"": ""Intel Core i10"",
+                  ""storage"": ""2 TB"" ";
+
+
+
+            var request = new HttpRequestMessage(HttpMethod.Post, postEndpoint);
+            request.Content = new StringContent(invalidJson, Encoding.UTF8, "application/json");
+            postResponse = await client.SendAsync(request);
+            var responseBody = await postResponse.Content.ReadAsStringAsync();
+            var objects = JsonConvert.DeserializeObject<ObjectResponse>(responseBody);
+            TestContext.WriteLine("The Object Id is " + objects.id);
+
+        }
+
+        [Then("the invalid JSON format of response should be {int}")]
+        public void ThenTheInvalidJSONFormatOfResponseShouldBe(int statusCode)
+        {
+            Assert.That((int)postResponse.StatusCode,Is.EqualTo(statusCode));
+        }
 
     }
 }
